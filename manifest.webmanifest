@@ -1,0 +1,16 @@
+{
+  "name": "SMK ISFI Banjarmasin",
+  "short_name": "SMK ISFI",
+  "description": "Website resmi SMK ISFI Banjarmasin",
+  "start_url": "/index.php",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#58a9cc",
+  "lang": "id",
+  "icons": [
+    { "src": "assets/images/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/images/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

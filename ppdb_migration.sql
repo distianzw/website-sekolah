@@ -1,0 +1,28 @@
+USE SMK_ISFI;
+
+ALTER TABLE ppdb
+  ADD COLUMN password_hash VARCHAR(255) NULL,
+  ADD COLUMN nik VARCHAR(16) NULL,
+  ADD COLUMN tempat_lahir VARCHAR(100) NULL,
+  ADD COLUMN tanggal_lahir DATE NULL,
+  ADD COLUMN jenis_kelamin VARCHAR(20) NULL,
+  ADD COLUMN alamat TEXT NULL,
+  ADD COLUMN no_hp VARCHAR(25) NULL,
+  ADD COLUMN nama_ayah VARCHAR(100) NULL,
+  ADD COLUMN pekerjaan_ayah VARCHAR(100) NULL,
+  ADD COLUMN nama_ibu VARCHAR(100) NULL,
+  ADD COLUMN pekerjaan_ibu VARCHAR(100) NULL,
+  ADD COLUMN no_hp_ortu VARCHAR(25) NULL,
+  ADD COLUMN jurusan VARCHAR(150) NULL,
+  ADD COLUMN file_kk VARCHAR(255) NULL,
+  ADD COLUMN file_akta VARCHAR(255) NULL,
+  ADD COLUMN file_ijazah VARCHAR(255) NULL,
+  ADD COLUMN file_pas_foto VARCHAR(255) NULL,
+  ADD COLUMN nomor_pendaftaran VARCHAR(50) NULL,
+  ADD COLUMN status VARCHAR(30) NOT NULL DEFAULT 'Draft',
+  ADD COLUMN step TINYINT NOT NULL DEFAULT 1,
+  ADD COLUMN tanggal_submit DATETIME NULL;
+
+CREATE INDEX idx_ppdb_nisn ON ppdb (nisn);
+CREATE INDEX idx_ppdb_email ON ppdb (email);
+CREATE INDEX idx_ppdb_status ON ppdb (status);

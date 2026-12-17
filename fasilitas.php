@@ -1,0 +1,28 @@
+<?php
+session_start();
+$facilities = [
+    ['image'=>'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ5IBBJtdDa6FW4on_WrKBbD4Fmbshl_WlrPDcCAyN2gLYf_MI_mKtfbI&s=10','title'=>'Ruang Kelas Nyaman','tag'=>'Kegiatan Belajar','desc'=>'Ruang kelas sebagai tempat berlangsungnya kegiatan belajar mengajar yang mendukung suasana belajar tertib, nyaman, dan kondusif.'],
+    ['image'=>'laboratorium-farmasi.jpg','title'=>'Laboratorium Farmasi','tag'=>'Praktik Farmasi','desc'=>'Sarana praktik untuk mendukung pembelajaran bidang farmasi serta pengembangan keterampilan siswa melalui kegiatan praktik.'],
+    ['image'=>'perpustakaan.jpg','title'=>'Perpustakaan','tag'=>'Literasi','desc'=>'Ruang untuk membaca, belajar mandiri, dan mencari referensi yang menunjang kegiatan akademik siswa.'],
+    ['image'=>'lab-komputer.jpg','title'=>'Laboratorium Komputer','tag'=>'Teknologi','desc'=>'Fasilitas komputer yang menunjang pembelajaran teknologi, praktik digital, dan kegiatan pembelajaran berbasis komputer.'],
+    ['image'=>'internet.jpg','title'=>'Akses Internet','tag'=>'Pembelajaran Digital','desc'=>'Akses internet yang dapat mendukung pencarian informasi dan kegiatan belajar dengan sumber digital.'],
+];
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fasilitas Sekolah | SMK ISFI Banjarmasin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;color:#28566a;background:#f4fbfd;line-height:1.65}a{text-decoration:none;color:inherit}.navbar{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(6%,calc((100% - 1200px)/2));box-shadow:0 4px 18px rgba(34,87,112,.06);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.brand img{width:43px;height:43px;object-fit:contain}.brand small{display:block;color:#58a8c6;font-size:11px;letter-spacing:1px}.navlinks{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:700}.navlinks a:hover{color:#58a8c6}.hero{padding:75px 6% 65px;background:linear-gradient(135deg,#eaf8fc,#f8fcff);text-align:center}.hero-inner{max-width:900px;margin:auto}.eyebrow{display:inline-block;color:#58a8c6;font-size:12px;font-weight:800;letter-spacing:3px;margin-bottom:12px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.15;margin-bottom:15px;color:#28566a}.hero p{color:#668596;max-width:720px;margin:auto}.container{max-width:1200px;margin:auto;padding:55px 22px 80px}.section-heading{text-align:center;margin-bottom:34px}.section-heading h2{font-size:30px;margin-bottom:8px}.section-heading p{color:#718b9b}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}.card{background:white;border:1px solid #e1eff5;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(35,90,115,.07);transition:.25s}.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(35,90,115,.13)}.card img{width:100%;height:225px;object-fit:cover;display:block;background:#eaf5f9}.card-content{padding:23px}.tag{display:inline-block;background:#eaf7fb;color:#4d9dbb;padding:5px 12px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:12px}.card h3{font-size:20px;margin-bottom:9px}.card p{font-size:14px;color:#718695}.back{display:inline-flex;margin-top:34px;background:#58a8c6;color:white;padding:12px 20px;border-radius:12px;font-weight:bold;transition:.2s}.back:hover{background:#347f9e;transform:translateY(-2px)}footer{text-align:center;padding:25px;background:#28566a;color:white;font-size:13px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.navbar{padding:0 5%}.navlinks{gap:14px}}@media(max-width:600px){.navbar{height:auto;padding:15px 5%;align-items:flex-start;gap:15px;flex-direction:column}.navlinks{flex-wrap:wrap}.hero{padding:48px 5%}.grid{grid-template-columns:1fr}.card img{height:210px}.container{padding:40px 18px 60px}}
+</style>
+</head>
+<body>
+<header class="navbar"><a class="brand" href="index.php"><img src="assets/images/logo.png" alt="Logo SMK ISFI"><span>SMK ISFI<small>BANJARMASIN</small></span></a><nav class="navlinks"><a href="index.php">Beranda</a><a href="index.php#tentang">Tentang</a><a href="index.php#jurusan">Jurusan</a><a href="index.php#kontak">Kontak</a></nav></header>
+<section class="hero"><div class="hero-inner"><span class="eyebrow">SARANA &amp; PRASARANA</span><h1>Fasilitas Sekolah</h1><p>Berbagai fasilitas SMK ISFI Banjarmasin yang mendukung kegiatan belajar, praktik, literasi, dan pengembangan keterampilan siswa.</p></div></section>
+<main class="container"><div class="section-heading"><h2>Fasilitas SMK ISFI</h2><p>Kenali fasilitas pendukung kegiatan belajar di sekolah.</p></div><div class="grid">
+<?php foreach($facilities as $f): ?>
+<article class="card"><img src="assets/images/fasilitas/<?= htmlspecialchars($f['image'],ENT_QUOTES,'UTF-8') ?>" alt="<?= htmlspecialchars($f['title'],ENT_QUOTES,'UTF-8') ?>" loading="lazy"><div class="card-content"><span class="tag"><?= htmlspecialchars($f['tag'],ENT_QUOTES,'UTF-8') ?></span><h3><?= htmlspecialchars($f['title'],ENT_QUOTES,'UTF-8') ?></h3><p><?= htmlspecialchars($f['desc'],ENT_QUOTES,'UTF-8') ?></p></div></article>
+<?php endforeach; ?>
+</div><div style="text-align:center"><a class="back" href="index.php">← Kembali ke Beranda</a></div></main><footer>© <?= date('Y') ?> SMK ISFI Banjarmasin · Website Sekolah</footer>
+</body></html>
